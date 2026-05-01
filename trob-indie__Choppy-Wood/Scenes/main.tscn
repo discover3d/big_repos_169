@@ -1,0 +1,247 @@
+[gd_scene load_steps=52 format=2]
+
+[ext_resource path="res://Scripts/PlayerController.gd" type="Script" id=1]
+[ext_resource path="res://Scripts/MainCamera.gd" type="Script" id=2]
+[ext_resource path="res://Assets/Models/AxePick/axepick.gltf" type="PackedScene" id=3]
+[ext_resource path="res://Scripts/TerrainOrchestrator.gd" type="Script" id=4]
+[ext_resource path="res://Assets/Environment.tres" type="Environment" id=5]
+[ext_resource path="res://Scripts/Inventory.gd" type="Script" id=6]
+[ext_resource path="res://Scripts/AxePickCollisions.gd" type="Script" id=7]
+[ext_resource path="res://Assets/Models/AxePick/Utilities/harpoon.glb" type="PackedScene" id=8]
+[ext_resource path="res://Scripts/AxePickController.gd" type="Script" id=12]
+
+[sub_resource type="CylinderShape" id=1]
+radius = 0.176615
+height = 3.36326
+
+[sub_resource type="BoxShape" id=2]
+extents = Vector3( 0.165606, 0.806776, 0.22579 )
+
+[sub_resource type="BoxShape" id=3]
+extents = Vector3( 0.208151, 0.267346, 0.123397 )
+
+[sub_resource type="AnimationNodeAnimation" id=4]
+animation = "AxeChop"
+
+[sub_resource type="AnimationNodeAnimation" id=5]
+animation = "AxeToSideTransition"
+
+[sub_resource type="AnimationNodeAnimation" id=6]
+animation = "AxeWindup"
+
+[sub_resource type="AnimationNodeAnimation" id=7]
+animation = "IdleAxe"
+
+[sub_resource type="AnimationNodeAnimation" id=8]
+animation = "IdlePick"
+
+[sub_resource type="AnimationNodeAnimation" id=9]
+animation = "IdleSide"
+
+[sub_resource type="AnimationNodeAnimation" id=10]
+animation = "IdleTransitionReturn"
+
+[sub_resource type="AnimationNodeAnimation" id=11]
+animation = "IdleUtility"
+
+[sub_resource type="AnimationNodeAnimation" id=12]
+animation = "PickChop"
+
+[sub_resource type="AnimationNodeAnimation" id=13]
+animation = "PickToUtilityTransition"
+
+[sub_resource type="AnimationNodeAnimation" id=14]
+animation = "PickWindup"
+
+[sub_resource type="AnimationNodeAnimation" id=15]
+animation = "SideChop"
+
+[sub_resource type="AnimationNodeAnimation" id=16]
+animation = "SideToPickTransition"
+
+[sub_resource type="AnimationNodeAnimation" id=17]
+animation = "SideWindup"
+
+[sub_resource type="AnimationNodeAnimation" id=18]
+animation = "UtilityAim"
+
+[sub_resource type="AnimationNodeAnimation" id=19]
+animation = "UtilityShoot"
+
+[sub_resource type="AnimationNodeAnimation" id=20]
+animation = "UtilityToAxeTransition"
+
+[sub_resource type="AnimationNodeStateMachineTransition" id=21]
+
+[sub_resource type="AnimationNodeStateMachineTransition" id=22]
+
+[sub_resource type="AnimationNodeStateMachineTransition" id=23]
+
+[sub_resource type="AnimationNodeStateMachineTransition" id=24]
+
+[sub_resource type="AnimationNodeStateMachineTransition" id=25]
+
+[sub_resource type="AnimationNodeStateMachineTransition" id=26]
+
+[sub_resource type="AnimationNodeStateMachineTransition" id=27]
+
+[sub_resource type="AnimationNodeStateMachineTransition" id=28]
+
+[sub_resource type="AnimationNodeStateMachineTransition" id=29]
+
+[sub_resource type="AnimationNodeStateMachineTransition" id=30]
+
+[sub_resource type="AnimationNodeStateMachineTransition" id=31]
+
+[sub_resource type="AnimationNodeStateMachineTransition" id=32]
+
+[sub_resource type="AnimationNodeStateMachineTransition" id=33]
+
+[sub_resource type="AnimationNodeStateMachineTransition" id=34]
+
+[sub_resource type="AnimationNodeStateMachineTransition" id=35]
+
+[sub_resource type="AnimationNodeStateMachineTransition" id=36]
+
+[sub_resource type="AnimationNodeStateMachineTransition" id=37]
+
+[sub_resource type="AnimationNodeStateMachineTransition" id=38]
+
+[sub_resource type="AnimationNodeStateMachineTransition" id=39]
+
+[sub_resource type="AnimationNodeStateMachineTransition" id=40]
+
+[sub_resource type="AnimationNodeStateMachine" id=41]
+states/AxeChop/node = SubResource( 4 )
+states/AxeChop/position = Vector2( -1094.31, 95.9949 )
+states/AxeToSideTransition/node = SubResource( 5 )
+states/AxeToSideTransition/position = Vector2( -779, 208.995 )
+states/AxeWindup/node = SubResource( 6 )
+states/AxeWindup/position = Vector2( -1094.31, 184.995 )
+states/IdleAxe/node = SubResource( 7 )
+states/IdleAxe/position = Vector2( -931, 127.995 )
+states/IdlePick/node = SubResource( 8 )
+states/IdlePick/position = Vector2( -298, 127.995 )
+states/IdleSide/node = SubResource( 9 )
+states/IdleSide/position = Vector2( -613, 294.995 )
+states/IdleTransitionReturn/node = SubResource( 10 )
+states/IdleTransitionReturn/position = Vector2( 745.98, 508 )
+states/IdleUtility/node = SubResource( 11 )
+states/IdleUtility/position = Vector2( -613, -19.5651 )
+states/PickChop/node = SubResource( 12 )
+states/PickChop/position = Vector2( -141.306, 73.9949 )
+states/PickToUtilityTransition/node = SubResource( 13 )
+states/PickToUtilityTransition/position = Vector2( -434, 56.4349 )
+states/PickWindup/node = SubResource( 14 )
+states/PickWindup/position = Vector2( -141.306, 184.995 )
+states/SideChop/node = SubResource( 15 )
+states/SideChop/position = Vector2( -691.306, 363.995 )
+states/SideToPickTransition/node = SubResource( 16 )
+states/SideToPickTransition/position = Vector2( -434, 208.995 )
+states/SideWindup/node = SubResource( 17 )
+states/SideWindup/position = Vector2( -493.306, 363.995 )
+states/UtilityAim/node = SubResource( 18 )
+states/UtilityAim/position = Vector2( -493.306, -89.5651 )
+states/UtilityShoot/node = SubResource( 19 )
+states/UtilityShoot/position = Vector2( -691.306, -89.5651 )
+states/UtilityToAxeTransition/node = SubResource( 20 )
+states/UtilityToAxeTransition/position = Vector2( -779, 56.4349 )
+transitions = [ "AxeToSideTransition", "IdleSide", SubResource( 21 ), "IdleSide", "SideToPickTransition", SubResource( 22 ), "IdlePick", "SideToPickTransition", SubResource( 23 ), "IdleSide", "SideWindup", SubResource( 24 ), "SideWindup", "SideChop", SubResource( 25 ), "SideChop", "IdleSide", SubResource( 26 ), "IdlePick", "PickWindup", SubResource( 27 ), "PickWindup", "PickChop", SubResource( 28 ), "PickChop", "IdlePick", SubResource( 29 ), "AxeWindup", "AxeChop", SubResource( 30 ), "IdlePick", "PickToUtilityTransition", SubResource( 31 ), "PickToUtilityTransition", "IdleUtility", SubResource( 32 ), "IdleUtility", "UtilityAim", SubResource( 33 ), "UtilityAim", "UtilityShoot", SubResource( 34 ), "UtilityShoot", "IdleUtility", SubResource( 35 ), "IdleUtility", "UtilityToAxeTransition", SubResource( 36 ), "IdleAxe", "AxeToSideTransition", SubResource( 37 ), "IdleAxe", "AxeWindup", SubResource( 38 ), "AxeChop", "IdleAxe", SubResource( 39 ), "UtilityToAxeTransition", "IdleAxe", SubResource( 40 ) ]
+start_node = "IdleAxe"
+graph_offset = Vector2( -1170.64, 68.4349 )
+
+[sub_resource type="AnimationNodeStateMachinePlayback" id=42]
+
+[node name="Spatial" type="Spatial"]
+
+[node name="Player" type="KinematicBody" parent="."]
+transform = Transform( -0.0083079, 0, 0.999966, 0, 0.75, 0, -0.999966, 0, -0.0083079, -1.10536, 82.8795, 0 )
+script = ExtResource( 1 )
+speed = 6
+
+[node name="CollisionShape" type="CollisionShape" parent="Player"]
+transform = Transform( 0.759721, 0, 0.00915567, 0, 0.60865, 0, 0.00996583, 0, 0.811695, 0.0145004, 1.15204, 0.181293 )
+shape = SubResource( 1 )
+
+[node name="MainCamera" type="Camera" parent="Player"]
+transform = Transform( 1, 0, 3.72529e-08, 0, 1.33333, 0, -3.72529e-08, 0, 1, 0, 2.31895, 0 )
+fov = 50.0
+far = 300.0
+script = ExtResource( 2 )
+
+[node name="AxePick" parent="Player/MainCamera" instance=ExtResource( 3 )]
+transform = Transform( 0.00415378, 0, 0.499983, 0, 0.5, 0, -0.499983, 0, 0.00415378, -0.238875, -0.556747, -0.390547 )
+script = ExtResource( 12 )
+
+[node name="Armature" parent="Player/MainCamera/AxePick" index="0"]
+transform = Transform( 0, 0.527606, 0.20383, 0, 0.283723, -0.379037, -0.430367, 0, 0, 0, 0, 1.01339 )
+
+[node name="AxeTipAttachment" type="BoneAttachment" parent="Player/MainCamera/AxePick/Armature/Skeleton" index="1"]
+transform = Transform( 0.876945, -0.0899026, -0.472107, -0.471684, 0.02724, -0.881347, 0.0920956, 0.995578, -0.0185177, -9.7001e-08, 3.63179, 1.10679 )
+bone_name = "AxeTip"
+
+[node name="AxeTip" type="Area" parent="Player/MainCamera/AxePick/Armature/Skeleton/AxeTipAttachment"]
+transform = Transform( 0.901775, 0.126443, -0.279432, -0.0948733, 0.989246, 0.111208, 0.202937, -0.0721467, 1.03501, 0.040947, -0.00457764, -0.0214539 )
+script = ExtResource( 7 )
+
+[node name="CollisionShape" type="CollisionShape" parent="Player/MainCamera/AxePick/Armature/Skeleton/AxeTipAttachment/AxeTip"]
+transform = Transform( 1, 5.96046e-08, 5.96046e-08, -2.5332e-07, 1, -1.41561e-07, -2.38419e-07, 1.8999e-07, 1, -0.0712433, 0.175995, 0.00891876 )
+shape = SubResource( 2 )
+
+[node name="PickTipAttachment" type="BoneAttachment" parent="Player/MainCamera/AxePick/Armature/Skeleton" index="2"]
+transform = Transform( 0.9999, 0.00987268, 0.0101262, -0.00610515, -0.344536, 0.938753, 0.0127569, -0.938721, -0.344442, -1.21811e-09, 3.46183, -1.15444 )
+bone_name = "PickTip"
+
+[node name="PickTip" type="Area" parent="Player/MainCamera/AxePick/Armature/Skeleton/PickTipAttachment"]
+script = ExtResource( 7 )
+
+[node name="CollisionShape" type="CollisionShape" parent="Player/MainCamera/AxePick/Armature/Skeleton/PickTipAttachment/PickTip"]
+transform = Transform( 1, -9.31323e-10, 1.86265e-09, 0, 1, -4.30009e-08, 1.86265e-09, -1.42827e-08, 1, 0, 0, 0 )
+shape = SubResource( 3 )
+
+[node name="UtilityAttachment" type="BoneAttachment" parent="Player/MainCamera/AxePick/Armature/Skeleton" index="3"]
+bone_name = "Shaft1"
+
+[node name="GrapplingHook" parent="Player/MainCamera/AxePick/Armature/Skeleton/UtilityAttachment" instance=ExtResource( 8 )]
+transform = Transform( 1.65556, 0.0346142, 0.468023, -0.0446768, 0.999569, 0.0877623, -0.464783, -0.0628726, 1.65076, -0.00326729, 0.134644, -0.068573 )
+
+[node name="AnimationTree" type="AnimationTree" parent="Player/MainCamera/AxePick/AnimationPlayer" index="0"]
+tree_root = SubResource( 41 )
+anim_player = NodePath("..")
+active = true
+parameters/playback = SubResource( 42 )
+
+[node name="GrappleCast" type="RayCast" parent="Player/MainCamera"]
+enabled = true
+cast_to = Vector3( 0, 0, -50 )
+
+[node name="GUI" type="CenterContainer" parent="Player/MainCamera"]
+anchor_right = 1.0
+anchor_bottom = 1.0
+__meta__ = {
+"_edit_use_anchors_": false
+}
+
+[node name="Cursor" type="ColorRect" parent="Player/MainCamera/GUI"]
+margin_left = 509.0
+margin_top = 297.0
+margin_right = 514.0
+margin_bottom = 302.0
+rect_min_size = Vector2( 5, 5 )
+
+[node name="Inventory" type="Spatial" parent="Player"]
+transform = Transform( 1, 0, 0, 0, 1, 0, 0, 0, 1, 8.9407e-08, 2.29577, -0.617232 )
+script = ExtResource( 6 )
+
+[node name="DirectionalLight" type="DirectionalLight" parent="."]
+transform = Transform( 0.481736, 0.0467511, -0.875069, 0.875808, 0.00833493, 0.482588, 0.0298552, -0.998872, -0.0369298, -175.271, 68.115, 0.136545 )
+shadow_enabled = true
+shadow_color = Color( 0.00392157, 0.00784314, 0.117647, 1 )
+
+[node name="TerrainOrchestrator" type="Spatial" parent="."]
+script = ExtResource( 4 )
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="."]
+environment = ExtResource( 5 )
+
+[editable path="Player/MainCamera/AxePick"]
